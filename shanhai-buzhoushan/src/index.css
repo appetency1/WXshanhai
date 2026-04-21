@@ -1,0 +1,197 @@
+/**
+ * 全局样式文件
+ * 配置 Tailwind CSS 基础样式和 PC 端全屏沉浸式样式
+ */
+
+/* 导入 Tailwind CSS 三层指令 */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================
+   基础重置样式
+   清除浏览器默认样式，确保跨浏览器一致性
+   ============================================ */
+
+/* 全局盒模型设置：使用 border-box 简化尺寸计算 */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ============================================
+   PC 端全屏沉浸式样式
+   隐藏滚动条、边距，实现无界全屏画布
+   ============================================ */
+
+/* HTML 和 Body 全屏设置 */
+html,
+body {
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden; /* 隐藏滚动条，禁止页面滚动 */
+  background-color: #0a0a0a; /* 墨黑主色背景 */
+}
+
+/* Body 额外样式 */
+body {
+  font-family: 'Noto Sans SC', 'Source Han Sans SC', sans-serif;
+  color: #e5e5e5;
+  -webkit-font-smoothing: antialiased; /* 字体抗锯齿 */
+  -moz-osx-font-smoothing: grayscale;
+  user-select: none; /* 禁止文本选择，避免干扰交互 */
+}
+
+/* 根元素全屏 */
+#root {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+/* ============================================
+   滚动条样式（针对需要滚动的容器）
+   细窄、半透明设计，不破坏沉浸感
+   ============================================ */
+
+/* Webkit 浏览器滚动条 */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(201, 169, 110, 0.3); /* 鎏金色半透明 */
+  border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(201, 169, 110, 0.5);
+}
+
+/* Firefox 滚动条 */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(201, 169, 110, 0.3) transparent;
+}
+
+/* ============================================
+   自定义工具类
+   项目中常用的通用样式
+   ============================================ */
+
+@layer utilities {
+  /* 鎏金文字渐变效果 */
+  .text-gold-gradient {
+    background: linear-gradient(135deg, #d4b87a 0%, #c9a96e 50%, #b8945f 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* 玻璃拟态效果 - 半透明毛玻璃 */
+  .glass-panel {
+    background: rgba(20, 20, 20, 0.85);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(201, 169, 110, 0.2);
+  }
+
+  /* 鎏金边框发光效果 */
+  .gold-glow {
+    box-shadow: 0 0 20px rgba(201, 169, 110, 0.3),
+                0 0 40px rgba(201, 169, 110, 0.1);
+  }
+
+  /* 隐藏元素但保持可访问性 */
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+}
+
+/* ============================================
+   Canvas 画布样式
+   确保 Three.js 画布全屏显示
+   ============================================ */
+
+canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  outline: none; /* 移除焦点轮廓 */
+}
+
+/* ============================================
+   交互元素基础样式
+   ============================================ */
+
+/* 按钮基础样式 */
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+  font-family: inherit;
+}
+
+/* 链接基础样式 */
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* 输入框基础样式 */
+input,
+textarea {
+  font-family: inherit;
+  outline: none;
+}
+
+/* ============================================
+   动画关键帧
+   ============================================ */
+
+/* 淡入动画 */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* 向上滑入动画 */
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 鎏金发光脉冲动画 */
+@keyframes goldPulse {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(201, 169, 110, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 40px rgba(201, 169, 110, 0.6);
+  }
+}
